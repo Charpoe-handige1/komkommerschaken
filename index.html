@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komkommerschaken</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-mark">🥒</div>
+      <div><p class="eyebrow">HET GROENE STRATEGIESPEL</p><h1>Komkommer<span>schaken</span></h1></div>
+    </header>
+
+    <section id="home" class="panel home">
+      <p class="eyebrow">WELKOM IN DE KOMKOMMERKAS</p>
+      <h2>Een schaakspel met een frisse zet.</h2>
+      <p class="muted">Kies je tegenstander. De stukken zijn echte komkommerkunst, maar hun schaakvorm blijft herkenbaar.</p>
+      <div class="mode-grid">
+        <button class="mode-card" id="botMode"><span class="mode-icon">🤖</span><strong>Tegen de bot</strong><small>Speel tegen de komkommercomputer.</small></button>
+        <button class="mode-card" id="onlineMode"><span class="mode-icon">🌐</span><strong>Online spelen</strong><small>Speel samen via een kamercode.</small></button>
+      </div>
+    </section>
+
+    <section id="onlineSetup" class="panel setup hidden">
+      <button class="back" id="backHome">← Terug</button>
+      <h2>Online komkommerschaken</h2>
+      <p class="muted">Maak een kamer aan of doe mee met de code van een vriend.</p>
+      <div class="online-actions">
+        <div class="setup-card"><h3>Kamer maken</h3><p class="muted">Jij speelt met wit.</p><button class="primary" id="createRoom">Maak kamer</button><div id="createdCode" class="room-code"></div><button class="quiet hidden" id="copyRoomCode" type="button">Kopieer kamercode</button></div>
+        <div class="setup-card"><h3>Meedoen</h3><label for="joinCode">Volledige kamercode</label><input id="joinCode" maxlength="80" placeholder="Plak hier de volledige kamercode"><button class="primary" id="joinRoom">Doe mee</button></div>
+      </div>
+      <p id="onlineStatus" class="status" aria-live="polite"></p>
+    </section>
+
+    <section id="game" class="game-layout hidden">
+      <div class="game-main panel">
+        <div class="game-head"><div><p class="eyebrow" id="gameModeLabel">TEGEN DE BOT</p><h2 id="gameTitle">Jij tegen de bot</h2></div><button class="quiet" id="newGame">Nieuw spel</button></div>
+        <div class="statusbar"><span class="turn-dot"></span><strong id="status">Wit is aan zet</strong><span id="connectionStatus" class="connection"></span></div>
+        <div id="board" class="board" aria-label="Schaakbord"></div>
+        <div class="board-footer"><span>WIT</span><span>ZWART</span></div>
+        <div class="game-buttons"><button class="quiet" id="flipBoard">Draai bord</button><button class="quiet" id="resign">Opgeven</button><button class="quiet" id="homeButton">Hoofdmenu</button></div>
+      </div>
+      <aside class="side panel">
+        <h3>Zetgeschiedenis</h3><div id="history" class="history"><p class="muted">Nog geen zetten.</p></div>
+        <div class="side-note"><span>🥒</span><p>Elke komkommer heeft een eigen schaakrol. Denk vooruit en bescherm je augurkloze koninkrijk.</p></div>
+      </aside>
+    </section>
+    <footer>Gemaakt in de Komkommerkas <span>•</span> Denk groen. Zet slim.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
